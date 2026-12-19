@@ -22,7 +22,7 @@ var MyComponent = {
 }
 
 function doSomething() {
-	// a redraw happens synchronously after this function runs
+	// a redraw is scheduled after this function returns
 }
 
 m.mount(document.body, MyComponent)
@@ -44,6 +44,10 @@ function doSomething(e) {
 
 m.mount(document.body, MyComponent)
 ```
+
+If a function used as an event handler returns a promise, Mithril.js schedules a redraw when the handler returns and another when the promise fulfills. For example, `onclick: () => save()` returns the promise from `save()`, but `onclick: () => { save() }` does not. In the latter case Mithril.js cannot tell when the save finishes.
+
+In an `async` handler, set `e.redraw = false` before the first `await` to skip the initial redraw. Set `e.redraw = true` before the handler finishes if you still want the redraw on fulfillment.
 
 
 ### After m.request
@@ -93,7 +97,7 @@ m.route(document.body, "/", {
 
 ### When Mithril.js does not redraw
 
-Mithril.js does not redraw after `setTimeout`, `setInterval`, `requestAnimationFrame`, raw `Promise` resolutions and 3rd party library event handlers (e.g. Socket.io callbacks). In those cases, you must manually call [`m.redraw()`](redraw.md).
+Mithril.js does not redraw after `setTimeout`, `setInterval`, `requestAnimationFrame`, `Promise` resolutions outside the event handler and request cases described above and 3rd party library event handlers (e.g. Socket.io callbacks). In those cases, you must manually call [`m.redraw()`](redraw.md).
 
 Mithril.js also does not redraw after lifecycle methods. Parts of the UI may be redrawn after an `oninit` handler, but other parts of the UI may already have been redrawn when a given `oninit` handler fires. Handlers like `oncreate` and `onupdate` fire after the UI has been redrawn.
 
