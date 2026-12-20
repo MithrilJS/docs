@@ -39,7 +39,12 @@ function initializeVnode() {
 m(ComponentWithHook, {oninit: initializeVnode})
 ```
 
-All lifecyle methods receive the vnode as their first arguments, and have their `this` keyword bound to `vnode.state`.
+Mithril passes the vnode as the first argument to each lifecycle method and binds `this` to `vnode.state`.
+
+When you pass a hook as an attribute, as in `initializeVnode` above, the state depends on the vnode:
+
+- For a DOM element or [fragment](fragment.md), Mithril creates an empty state object for that element or fragment and reuses it on updates.
+- For a component, the attribute hook shares the component instance with the component's own hooks. In the example above, `initializeVnode` and `ComponentWithHook.oninit` receive the same `vnode.state`.
 
 Lifecycle methods are only called as a side effect of a [`m.render()`](render.md) call. They are not called if the DOM is modified outside of Mithril.
 
