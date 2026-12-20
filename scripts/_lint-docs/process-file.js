@@ -18,6 +18,8 @@ in Marked, it took a very long time to debug.
 
 /** @param {string} contents */
 export function processOne(file, contents, callback) {
+	// Match Marked's line endings so token offsets and diagnostics use the same text.
+	contents = contents.replace(/\r\n?/g, "\n")
 	const relativePath = rel(file)
 	const base = path.dirname(file)
 	const syncErrors = []
@@ -193,7 +195,7 @@ export function processOne(file, contents, callback) {
 		}
 	}
 
-	visitList(0, 0, marked.lexer(contents), {raw: contents.replace(/\t/g, "    ")})
+	visitList(0, 0, marked.lexer(contents), {raw: contents})
 
 	for (const {startOffset, endOffset, message} of syncErrors) {
 		showMessage(startOffset, endOffset, "Error", message)
