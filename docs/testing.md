@@ -12,21 +12,22 @@ Approaches you can use to testing your Mithril.js-based apps, including technolo
 
 ### Setup
 
-Testing Mithril.js applications is relatively easy. The easiest way to get started is with [ospec](https://github.com/MithrilJS/ospec), [mithril-query](https://github.com/MithrilJS/mithril-query), and JSDOM. Installing those is pretty easy: open up a terminal and run this command.
+Testing Mithril.js applications is relatively easy. The easiest way to get started is with [ospec](https://github.com/MithrilJS/ospec), [mithril-query](https://github.com/MithrilJS/mithril-query), and [JSDOM](https://github.com/jsdom/jsdom). These examples use CommonJS modules and require a Node.js version supported by the JSDOM release you install. For a new project, first run `npm init -y`. Then install Mithril.js and the test dependencies:
 
 ```bash
+npm install mithril
 npm install --save-dev ospec mithril-query jsdom
 ```
 
 And getting them set up is also relatively easy and requires a few short steps:
 
-1. Add a `"test": "ospec"` to your npm scripts in your `package.json` file. This will end up looking something like this, maybe with a few extra fields relevant to your project:
+1. Add a test script to your existing `package.json` file that preloads the setup file. This will end up looking something like this, maybe with a few extra fields relevant to your project:
 
 ```json
 {
 	"name": "my-project",
 	"scripts": {
-		"test": "ospec --require ./test-setup.js"
+		"test": "ospec --preload ./test-setup.js"
 	}
 }
 ```
@@ -59,6 +60,8 @@ o.after(function() {
 3. Create a component, say `src/my-component.js`, that looks like this:
 
 ```javascript
+var m = require("mithril")
+
 function MyComponent() {
 	return {
 		view: function (vnode) {
@@ -81,7 +84,7 @@ var MyComponent = require("../my-component.js")
 o.spec("MyComponent", function() {
 	o("things are working", function() {
 		var out = mq(MyComponent, {text: "What a wonderful day to be alive!"})
-		out.should.contain("day")
+		o(out.contains("day")).equals(true)
 	})
 })
 ```
@@ -96,7 +99,7 @@ Provided you have everything set up properly, you should end up with output that
 
 ```
 ––––––
-All 1 assertions passed in 0ms
+The 1 assertion passed
 ```
 
 ---
@@ -115,9 +118,11 @@ Testing is relatively straightforward in most cases. Each test usually consists 
 
 ### Unit testing
 
-Unit testing isolates parts of your application, usually a single module but sometimes even a single function, and tests them as a single "unit". It checks that given a particular input and initial state, it produces the desired output and side effects. This all seems complicated, but I promise, it's not. Here's a couple unit tests for JavaScript's `+` operator, applied to numbers:
+Unit testing isolates parts of your application, usually a single module but sometimes even a single function, and tests them as a single "unit". It checks that given a particular input and initial state, it produces the desired output and side effects. This all seems complicated, but I promise, it's not. Here's a couple unit tests for JavaScript's `+` operator, applied to numbers. With the setup above, save them as `src/tests/addition.js`:
 
 ```javascript
+var o = require("ospec")
+
 o.spec("addition", function() {
 	o("works with integers", function() {
 		o(1 + 2).equals(3)
@@ -133,10 +138,10 @@ o.spec("addition", function() {
 Just like you can unit test simple stuff like that, you can unit test Mithril.js components, too. Suppose you have this component:
 
 ```javascript
-// MyComponent.js
+// src/GreetingComponent.js
 var m = require("mithril")
 
-function MyComponent() {
+function GreetingComponent() {
 	return {
 		view: function(vnode) {
 			return m("div", [
@@ -148,29 +153,30 @@ function MyComponent() {
 	}
 }
 
-module.exports = MyComponent
+module.exports = GreetingComponent
 ```
 
-You could easily create a few unit tests for that.
+You could easily create a few unit tests for that in `src/tests/unit-component.js`.
 
 ```javascript
 var mq = require("mithril-query")
-var MyComponent = require("./MyComponent")
+var o = require("ospec")
+var GreetingComponent = require("../GreetingComponent")
 
-o.spec("MyComponent", function() {
+o.spec("GreetingComponent", function() {
 	o("says 'Hello, world!' when `type` is `hello`", function() {
-		var out = mq(MyComponent, {type: "hello"})
-		out.should.contain("Hello, world!")
+		var out = mq(GreetingComponent, {type: "hello"})
+		o(out.contains("Hello, world!")).equals(true)
 	})
 
 	o("says 'Goodbye, world!' when `type` is `goodbye`", function() {
-		var out = mq(MyComponent, {type: "goodbye"})
-		out.should.contain("Goodbye, world!")
+		var out = mq(GreetingComponent, {type: "goodbye"})
+		o(out.contains("Goodbye, world!")).equals(true)
 	})
 
 	o("says 'Hello, world!' when no `type` is given", function() {
-		var out = mq(MyComponent)
-		out.should.contain("Hello, world!")
+		var out = mq(GreetingComponent)
+		o(out.contains("Hello, world!")).equals(true)
 	})
 })
 ```
