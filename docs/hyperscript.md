@@ -130,6 +130,13 @@ m("a#exit.external[href='https://example.com']", "Leave")
 // <a id="exit" class="external" href="https://example.com">Leave</a>
 ```
 
+For a data attribute, omitting the value sets it to the boolean `true` in the vnode. Giving it an empty value instead sets it to the empty string:
+
+```javascript
+m("div[data-ready]")    // equivalent to m("div", {"data-ready": true})
+m("div[data-ready='']") // equivalent to m("div", {"data-ready": ""})
+```
+
 If you omit the tag name, Mithril.js assumes a `div` tag.
 
 ```javascript
