@@ -126,7 +126,7 @@ export async function makeGenerator() {
 		const anchorIds = new Map()
 
 		markedHtml = markedHtml.replace(
-			/<h([2-5])>(.+?)<\/h\1>/gim,
+			/<h([2-6])>(.+?)<\/h\1>/gim,
 			(_match, n, text) => {
 				let anchor = text.toLowerCase()
 					.replace(/<\/?code>/g, "")
