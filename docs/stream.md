@@ -17,7 +17,7 @@ Documentation on m.stream(), a reactive data structure provided optionally withi
 	- [Instance members](#instance-members)
 		- [stream.map](#streammap)
 		- [stream.end](#streamend)
-		- [stream["fantasy-land/of"]](#streamfantasy-landof-1)
+		- [stream["fantasy-land/of"]](#streamfantasy-landof0)
 		- [stream["fantasy-land/map"]](#streamfantasy-landmap)
 		- [stream["fantasy-land/ap"]](#streamfantasy-landap)
 - [Basic usage](#basic-usage)
@@ -98,7 +98,7 @@ Specifies how the value of a computed stream is generated. See [combining stream
 
 Argument     | Type                 | Required | Description
 ------------ | -------------------- | -------- | ---
-`streams...` | splat of `Streams`   | No       | Splat of zero or more streams that correspond to the streams passed as the second argument to [`stream.combine`](#stream-combine)
+`streams...` | splat of `Streams`   | No       | Splat of zero or more streams that correspond to the streams passed as the second argument to [`stream.combine`](#streamcombine)
 `changed`    | `Array<Stream>`      | Yes      | List of streams that were affected by an update
 **returns**  | `any`                |          | Returns a computed value
 
@@ -180,7 +180,7 @@ Specifies how the value of a computed stream is generated. See [combining stream
 
 Argument     | Type                 | Required | Description
 ------------ | -------------------- | -------- | ---
-`streams...` | splat of `Streams`   | No       | Splat of zero or more values that correspond to the values of the streams passed to [`stream.lift`](#stream-lift)
+`streams...` | splat of `Streams`   | No       | Splat of zero or more values that correspond to the values of the streams passed to [`stream.lift`](#streamlift)
 **returns**  | `any`                |          | Returns a computed value
 
 [How to read signatures](signatures.md)
