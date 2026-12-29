@@ -15,7 +15,7 @@ Approaches you can use to testing your Mithril.js-based apps, including technolo
 Testing Mithril.js applications is relatively easy. The easiest way to get started is with [ospec](https://github.com/MithrilJS/ospec), [mithril-query](https://github.com/MithrilJS/mithril-query), and [JSDOM](https://github.com/jsdom/jsdom). These examples use CommonJS modules and require a Node.js version supported by the JSDOM release you install. For a new project, first run `npm init -y`. Then install Mithril.js and the test dependencies:
 
 ```bash
-npm install mithril
+npm install --save mithril
 npm install --save-dev ospec mithril-query jsdom
 ```
 
